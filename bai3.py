@@ -15,11 +15,7 @@ DATABASE_URL = "mysql+pymysql://root:password@localhost:3306/ecommerce_db"
 
 engine = create_engine(DATABASE_URL)
 
-SessionLocal = sessionmaker(
-    autocommit=False,
-    autoflush=False,
-    bind=engine
-)
+SessionLocal = sessionmaker(bind=engine)
 
 Base = declarative_base()
 
@@ -42,10 +38,7 @@ class ProductCreate(BaseModel):
 app = FastAPI()
 
 
-@app.post(
-    "/products",
-    status_code=status.HTTP_201_CREATED
-)
+@app.post("/products",status_code=status.HTTP_201_CREATED)
 def create_product(product: ProductCreate):
     db = SessionLocal()
 
